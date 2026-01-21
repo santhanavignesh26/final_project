@@ -1,0 +1,14 @@
+{% extends "home.html" %}
+
+{% block content %}
+    {% for i in articles  %}
+      <div class="jumbotron p-3 p-md-5 text-white rounded bg-dark" style="background-image: url({{i.image.url}}); background-blend-mode: overlay;background-size:cover;">
+        <div class="col-md-8 px-0">
+            <h1 class="display-4 font-italic">{{i.title}}</h1>
+            <img src="{{i.image.url}}" alt="" class="img-thumbnail" style="height:350px; width:450px;">
+            <p class="lead my-4 font-weight-bold font-italic">{{i.short_description|truncatewords:25}}</p>
+            <p class="lead my-6 font-weight-bold font-italic">{{i.detail_description}}</p>
+        </div>
+      </div> 
+    {% endfor %}
+{% endblock content %}
